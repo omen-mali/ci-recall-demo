@@ -23,7 +23,10 @@ class StatusServer:
 
     def _serve(self) -> None:
         time.sleep(STARTUP_DELAY_S)
-        self._sock.listen()
+        try:
+            self._sock.listen()
+        except OSError:  # stopped before it finished warming up
+            return
         while True:
             try:
                 conn, _ = self._sock.accept()
