@@ -1,0 +1,14 @@
+[
+  {"name": "Port collision", "keywords": ["address already in use", "errno 98", "oserror"],
+   "root_cause": "DEFAULT_PORT is a fixed port, so the second StatusServer in tests/test_server.py cannot bind.",
+   "fix_summary": "Set DEFAULT_PORT = 0 so the OS assigns a free port.", "fix_commit": "df86120"},
+  {"name": "Service startup timeout", "keywords": ["timeouterror", "not ready after", "status server"],
+   "root_cause": "STARTUP_DELAY_S is longer than the 0.5 s client timeout in wait_for_status.",
+   "fix_summary": "Keep STARTUP_DELAY_S below the client timeout, or wait on readiness.", "fix_commit": "df86120"},
+  {"name": "Missing dependency", "keywords": ["modulenotfounderror", "no module named", "yaml"],
+   "root_cause": "pyyaml was removed from requirements.txt, so tests/test_config.py cannot import yaml.",
+   "fix_summary": "Restore pyyaml==6.0.2 in requirements.txt.", "fix_commit": "867f97f"},
+  {"name": "Regulatory channel table", "keywords": ["assertionerror", "legal_channels", "== 11"],
+   "root_cause": "The CA entry in CHANNELS_24GHZ allows channels above 11.",
+   "fix_summary": "Restore CA channels to range(1, 12).", "fix_commit": "867f97f"}
+]

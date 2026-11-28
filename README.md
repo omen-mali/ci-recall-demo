@@ -18,8 +18,8 @@ A tiny Wi-Fi scanner toolkit (status server, regulatory channel table, channel s
 
 - `scripts/plant.sh <bug> --push` creates `demo/<bug>-<time>` from `main`, plants the bug, commits and pushes (CI runs on every branch).
 - `scripts/replay.sh <bug>` posts a saved real log from `payloads/` to CI Recall (demo fallback).
-- `scripts/seed_backboard.sh` seeds Backboard memory with the 4 known signatures.
-- `scripts/search_backboard.sh <bug>` prints Backboard memory-search scores for a payload.
+- `scripts/signatures.json` holds the 4 known signatures (keywords, root cause, fix) to paste into the app's Seed page.
+- `python3 scripts/score_keywords.py` scores every saved payload against those keywords. Known failures score 1.00; novel ones stay at or below 0.33.
 
 ## Secrets (GitHub > Settings > Secrets and variables > Actions)
 
