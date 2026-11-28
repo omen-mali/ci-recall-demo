@@ -1,0 +1,40 @@
+name: ci
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: |
+          set -o pipefail
+          python -m pytest 2>&1 | tee test-output.log
+      - name: Report failure to CI Recall
+        if: failure()
+        env:
+          CI_RECALL_URL: ${{ secrets.CI_RECALL_URL }}
+          CI_RECALL_SECRET: ${{ secrets.CI_RECALL_SECRET }}
+        run: |
+          touch test-output.log
+          jq -n \
+            --arg repo "$GITHUB_REPOSITORY" \
+            --arg workflow "$GITHUB_WORKFLOW" \
+            --arg job "$GITHUB_JOB" \
+            --arg commit_sha "$GITHUB_SHA" \
+            --arg run_url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --rawfile log_tail <(tail -n 80 test-output.log) \
+            '{repo:$repo, workflow:$workflow, job:$job, commit_sha:$commit_sha, run_url:$run_url, log_tail:$log_tail}' \
+            > payload.json
+          curl -sS --fail-with-body -X POST "$CI_RECALL_URL" \
+            -H "Content-Type: application/json" \
+            -H "X-Ingest-Secret: $CI_RECALL_SECRET" \
+            --data @payload.json
