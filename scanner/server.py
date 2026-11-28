@@ -3,7 +3,7 @@ import socket
 import threading
 import time
 
-DEFAULT_PORT = 0  # 0 = let the OS pick a free port
+DEFAULT_PORT = 50555
 STARTUP_DELAY_S = 0.0  # simulated warm-up before accepting connections
 
 
