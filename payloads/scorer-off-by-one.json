@@ -1,0 +1,8 @@
+{
+  "repo": "omen-mali/ci-recall-demo",
+  "workflow": "ci",
+  "job": "test",
+  "commit_sha": "replay-scorer-off-by-one",
+  "run_url": "https://github.com/omen-mali/ci-recall-demo/actions",
+  "log_tail": "....F....                                                                [100%]\n=================================== FAILURES ===================================\n_____________________ test_best_channel_picks_least_loaded _____________________\n\n    def test_best_channel_picks_least_loaded():\n>       assert best_channel(SCAN, [1, 6, 11]) == 6\nE       AssertionError: assert 7 == 6\nE        +  where 7 = best_channel([{'channel': 1, 'rssi': -40}, {'channel': 1, 'rssi': -55}, {'channel': 11, 'rssi': -60}, {'channel': 11, 'rssi': -70}], [1, 6, 11])\n\n/home/claude/ci-recall-demo/tests/test_scorer.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_scorer.py::test_best_channel_picks_least_loaded - Assertion...\n1 failed, 8 passed in 0.08s"
+}

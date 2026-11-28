@@ -1,0 +1,8 @@
+{
+  "repo": "omen-mali/ci-recall-demo",
+  "workflow": "ci",
+  "job": "test",
+  "commit_sha": "replay-port-collision",
+  "run_url": "https://github.com/omen-mali/ci-recall-demo/actions",
+  "log_tail": "........F                                                                [100%]\n=================================== FAILURES ===================================\n______________________ test_two_servers_run_side_by_side _______________________\n\n    def test_two_servers_run_side_by_side():\n        a, b = StatusServer(), StatusServer()\n>       pa = a.start()\n\n/home/claude/ci-recall-demo/tests/test_server.py:15: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <scanner.server.StatusServer object at 0x7f1c9d271450>\n\n    def start(self) -> int:\n        self._sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n>       self._sock.bind((\"127.0.0.1\", self.port))\nE       OSError: [Errno 98] Address already in use\n\nscanner/server.py:19: OSError\n=========================== short test summary info ============================\nFAILED tests/test_server.py::test_two_servers_run_side_by_side - OSError: [Er...\n1 failed, 8 passed in 0.07s"
+}

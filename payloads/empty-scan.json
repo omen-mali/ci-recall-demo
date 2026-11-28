@@ -1,0 +1,8 @@
+{
+  "repo": "omen-mali/ci-recall-demo",
+  "workflow": "ci",
+  "job": "test",
+  "commit_sha": "replay-empty-scan",
+  "run_url": "https://github.com/omen-mali/ci-recall-demo/actions",
+  "log_tail": "......F..                                                                [100%]\n=================================== FAILURES ===================================\n__________________________ test_mean_rssi_empty_scan ___________________________\n\n    def test_mean_rssi_empty_scan():\n>       assert mean_rssi([]) is None\n\n/home/claude/ci-recall-demo/tests/test_scorer.py:20: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nscan = []\n\n    def mean_rssi(scan: list[dict]) -> float | None:\n        \"\"\"Average signal strength in dBm, or None for an empty scan.\"\"\"\n>       return sum(ap[\"rssi\"] for ap in scan) / len(scan)\nE       ZeroDivisionError: division by zero\n\nscanner/scorer.py:20: ZeroDivisionError\n=========================== short test summary info ============================\nFAILED tests/test_scorer.py::test_mean_rssi_empty_scan - ZeroDivisionError: d...\n1 failed, 8 passed in 0.08s"
+}

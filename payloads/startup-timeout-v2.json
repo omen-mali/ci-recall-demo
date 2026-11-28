@@ -1,0 +1,8 @@
+{
+  "repo": "omen-mali/ci-recall-demo",
+  "workflow": "ci",
+  "job": "test",
+  "commit_sha": "replay-startup-timeout-v2",
+  "run_url": "https://github.com/omen-mali/ci-recall-demo/actions",
+  "log_tail": ".......F.                                                                [100%]\n=================================== FAILURES ===================================\n________________________ test_status_server_replies_ok _________________________\n\n    def test_status_server_replies_ok():\n        s = StatusServer()\n        port = s.start()\n        try:\n>           assert wait_for_status(port) == \"OK\"\n\n/home/claude/ci-recall-demo/tests/test_server.py:8: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nport = 45401, timeout_s = 0.5\n\n    def wait_for_status(port: int, timeout_s: float = 0.5) -> str:\n        \"\"\"Poll the server until it answers or the deadline passes.\"\"\"\n        deadline = time.monotonic() + timeout_s\n        while time.monotonic() < deadline:\n            try:\n                with socket.create_connection((\"127.0.0.1\", port), timeout=0.1) as c:\n                    return c.recv(16).decode().strip()\n            except OSError:\n                time.sleep(0.02)\n>       raise TimeoutError(f\"status server on port {port} not ready after {timeout_s}s\")\nE       TimeoutError: status server on port 45401 not ready after 0.5s\n\nscanner/server.py:52: TimeoutError\n=========================== short test summary info ============================\nFAILED tests/test_server.py::test_status_server_replies_ok - TimeoutError: st...\n1 failed, 8 passed in 0.58s"
+}

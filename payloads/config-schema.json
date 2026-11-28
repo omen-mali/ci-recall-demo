@@ -1,0 +1,8 @@
+{
+  "repo": "omen-mali/ci-recall-demo",
+  "workflow": "ci",
+  "job": "test",
+  "commit_sha": "replay-config-schema",
+  "run_url": "https://github.com/omen-mali/ci-recall-demo/actions",
+  "log_tail": "F........                                                                [100%]\n=================================== FAILURES ===================================\n_____________________________ test_defaults_apply ______________________________\n\n    def test_defaults_apply():\n>       cfg = load_config(\"country: US\")\n\n/home/claude/ci-recall-demo/tests/test_config.py:7: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ntext = 'country: US'\n\n    def load_config(text: str) -> dict:\n        \"\"\"Merge YAML settings over defaults and validate them.\"\"\"\n        data = yaml.safe_load(text) or {}\n        cfg = {**DEFAULTS, **data}\n>       if not 1 <= cfg[\"scan_period_s\"] <= 600:\nE       KeyError: 'scan_period_s'\n\nscanner/config.py:11: KeyError\n=========================== short test summary info ============================\nFAILED tests/test_config.py::test_defaults_apply - KeyError: 'scan_period_s'\n1 failed, 8 passed in 0.08s"
+}

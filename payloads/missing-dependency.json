@@ -1,0 +1,8 @@
+{
+  "repo": "omen-mali/ci-recall-demo",
+  "workflow": "ci",
+  "job": "test",
+  "commit_sha": "replay-missing-dependency",
+  "run_url": "https://github.com/omen-mali/ci-recall-demo/actions",
+  "log_tail": "\n==================================== ERRORS ====================================\n____________________ ERROR collecting tests/test_config.py _____________________\nImportError while importing test module '/home/runner/work/ci-recall-demo/ci-recall-demo/tests/test_config.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n/home/claude/ci-recall-demo/tests/test_config.py:3: in <module>\n    from scanner.config import load_config\nscanner/config.py:2: in <module>\n    import yaml\nE   ModuleNotFoundError: No module named 'yaml'\n=========================== short test summary info ============================\nERROR tests/test_config.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.07s"
+}
