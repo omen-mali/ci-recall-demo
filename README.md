@@ -23,5 +23,5 @@ A tiny Wi-Fi scanner toolkit (status server, regulatory channel table, channel s
 
 ## Secrets (GitHub > Settings > Secrets and variables > Actions)
 
-- `CI_RECALL_URL` = `https://ci-recall-flow.base44.app/functions/ci-ingest`
+- `CI_RECALL_URL` = `https://ci-recall-flow.base44.app/api/ci-ingest`
 - `CI_RECALL_SECRET` = the same value as `INGEST_SECRET` in the Base44 app
